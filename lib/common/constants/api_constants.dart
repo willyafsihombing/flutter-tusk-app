@@ -1,7 +1,7 @@
 class ApiConstants {
-  static const String baseUrl = 'http://localhost:8080/api';
-  static const String loginUrl = 'http://localhost:8080/users/login';
-  static const String registerUrl = 'http://localhost:8080/users';
+  static const String baseUrl = 'http://192.168.158.28:8080/api';
+  static const String loginUrl = 'http://192.168.158.28:8080/users/login';
+  static const String registerUrl = 'http://192.168.158.28:8080/users';
 
   static const String employees = '$baseUrl/users/employee';
   static String userDelete(int id) => '$baseUrl/users/$id';

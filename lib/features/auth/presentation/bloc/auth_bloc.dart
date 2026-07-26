@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_task_app/features/task/data/repositories/auth_repository.dart';
-import 'package:flutter_task_app/features/task/presentation/bloc/auth_event.dart';
-import 'package:flutter_task_app/features/task/presentation/bloc/bloc_state.dart';
+import 'package:flutter_task_app/features/auth/data/repositories/auth_repository.dart';
+import 'package:flutter_task_app/features/auth/presentation/bloc/auth_event.dart';
+import 'package:flutter_task_app/features/auth/presentation/bloc/bloc_state.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final AuthRepository repository;
