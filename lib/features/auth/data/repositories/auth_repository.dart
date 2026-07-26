@@ -20,11 +20,12 @@ class AuthRepository {
     throw Exception(_parseError(response.body));
   }
 
-  Future<UserModel> register(String email, String password, String role) async {
+  Future<UserModel> register(String name, String email, String password) async {
     final response = await ApiService.post(ApiConstants.registerUrl, {
+      'name': name,
       'email': email,
       'password': password,
-      'role': role,
+      'role': 'Employee',
     }, withAuth: false);
 
     if (response.statusCode == 201) {

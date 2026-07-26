@@ -6,7 +6,8 @@ import 'package:flutter_task_app/features/auth/data/repositories/auth_repository
 import 'package:flutter_task_app/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:flutter_task_app/features/auth/presentation/bloc/auth_event.dart';
 import 'package:flutter_task_app/features/auth/presentation/bloc/bloc_state.dart';
-import 'package:flutter_task_app/features/auth/presentation/pages/home_placeholder_page.dart';
+// import 'package:flutter_task_app/features/auth/presentation/pages/home_placeholder_page.dart';
+import 'package:flutter_task_app/features/dashboard/presentation/pages/loading_page.dart';
 import 'package:flutter_task_app/features/auth/presentation/pages/register_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -31,15 +32,15 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => AuthBloc(AuthRepository()),
+    return BlocProvider.value(
+      value: _authBloc,
       child: Scaffold(
         body: BlocConsumer<AuthBloc, AuthState>(
           listener: (context, state) {
             if (state is AuthLoginSuccess) {
               Navigator.pushReplacement(
                 context,
-                MaterialPageRoute(builder: (_) => const HomePlaceholderPage()),
+                MaterialPageRoute(builder: (_) => const LoadingPage()),
               );
             }
             if (state is AuthError) {

@@ -7,7 +7,7 @@ import 'package:flutter_task_app/features/task/data/models/task_models.dart';
 class TaskRepository {
   Future<List<TaskModel>> getAllTasks() async {
     final response = await ApiService.get(ApiConstants.tasks);
-    if (response.statusCode == 20) {
+    if (response.statusCode == 200) {
       final body = jsonDecode(response.body);
       final List data = body['data'];
       return data.map((json) => TaskModel.fromJson(json)).toList();
@@ -32,6 +32,15 @@ class TaskRepository {
       final body = jsonDecode(response.body);
       final List data = body['data'];
       return data.map((json) => TaskModel.fromJson(json)).toList();
+    }
+    throw Exception(_parseError(response.body));
+  }
+
+  Future<TaskStatsModel> getTaskStats() async {
+    final response = await ApiService.get(ApiConstants.taskStats);
+    if (response.statusCode == 200) {
+      final body = jsonDecode(response.body);
+      return TaskStatsModel.fromJson(body['data']);
     }
     throw Exception(_parseError(response.body));
   }

@@ -6,6 +6,7 @@ import 'package:flutter_task_app/features/auth/data/repositories/auth_repository
 import 'package:flutter_task_app/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:flutter_task_app/features/auth/presentation/bloc/auth_event.dart';
 import 'package:flutter_task_app/features/auth/presentation/bloc/bloc_state.dart';
+import 'package:flutter_task_app/features/auth/presentation/pages/login_page.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -18,7 +19,7 @@ class _RegisterPageState extends State<RegisterPage> {
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  String _selectedRole = 'Staff';
+  // String _selectedRole = 'Staff';
   final _authBloc = AuthBloc(AuthRepository());
 
   @override
@@ -41,7 +42,12 @@ class _RegisterPageState extends State<RegisterPage> {
                 'Akun berhasil dibuat, silahkan login',
               );
               Future.delayed(const Duration(milliseconds: 800), () {
-                if (context.mounted) Navigator.pop(context);
+                if (!context.mounted) return;
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (_) => const LoginPage()),
+                  (route) => false,
+                );
               });
             }
             if (state is AuthError) {
@@ -78,19 +84,6 @@ class _RegisterPageState extends State<RegisterPage> {
                       border: OutlineInputBorder(),
                     ),
                   ),
-                  const SizedBox(height: 12),
-                  DropdownButtonFormField<String>(
-                    initialValue: _selectedRole,
-                    decoration: const InputDecoration(
-                      labelText: 'Role',
-                      border: OutlineInputBorder(),
-                    ),
-                    items: ['Admin', 'Staff'].map((role) {
-                      return DropdownMenuItem(value: role, child: Text(role));
-                    }).toList(),
-                    onChanged: (value) =>
-                        setState(() => _selectedRole = value!),
-                  ),
                   const SizedBox(height: 24),
                   CustomButton(
                     text: 'Daftar',
@@ -110,7 +103,6 @@ class _RegisterPageState extends State<RegisterPage> {
                           _nameController.text.trim(),
                           _emailController.text.trim(),
                           _passwordController.text,
-                          _selectedRole,
                         ),
                       );
                     },

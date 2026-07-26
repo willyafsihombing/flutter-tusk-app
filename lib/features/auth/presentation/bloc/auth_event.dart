@@ -10,8 +10,7 @@ class RegisterRequested extends AuthEvent {
   final String name;
   final String email;
   final String password;
-  final String role;
-  RegisterRequested(this.name, this.email, this.password, this.role);
+  RegisterRequested(this.name, this.email, this.password);
 }
 
 class LogoutRequested extends AuthEvent {}
