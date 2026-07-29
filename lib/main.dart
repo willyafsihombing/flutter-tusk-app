@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_task_app/features/auth/presentation/pages/login_page.dart';
+import 'package:flutter_task_app/features/auth/presentation/pages/splash_page.dart';
 
 void main() {
   runApp(const MainApp());
@@ -14,7 +14,7 @@ class MainApp extends StatelessWidget {
       title: 'Tusk',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.blue),
-      home: LoginPage(),
+      home: const SplashPage(),
     );
   }
 }

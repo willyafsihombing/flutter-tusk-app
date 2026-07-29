@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_task_app/common/widgets/splash_content.dart';
 import 'package:flutter_task_app/features/dashboard/presentation/pages/dashboard_page.dart';
-// import '../../../auth/presentation/pages/home_placeholder_page.dart';
 
 class LoadingPage extends StatefulWidget {
   const LoadingPage({super.key});
@@ -17,7 +17,7 @@ class _LoadingPageState extends State<LoadingPage> {
   }
 
   Future<void> _goToHome() async {
-    await Future.delayed(const Duration(milliseconds: 900));
+    await Future.delayed(const Duration(milliseconds: 800));
     if (!mounted) return;
     Navigator.pushReplacement(
       context,
@@ -27,17 +27,6 @@ class _LoadingPageState extends State<LoadingPage> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            CircularProgressIndicator(),
-            SizedBox(height: 16),
-            Text('Menyiapkan halaman...'),
-          ],
-        ),
-      ),
-    );
+    return const SplashContent(loadingText: 'Menyiapkan dashboard anda');
   }
 }

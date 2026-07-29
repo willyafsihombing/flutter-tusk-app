@@ -75,7 +75,7 @@ class TaskStatsModel {
   factory TaskStatsModel.fromJson(Map<String, dynamic> json) {
     return TaskStatsModel(
       queue: json['queue'] ?? 0,
-      inProgress: json['inProgress'] ?? 0,
+      inProgress: json['in_progress'] ?? 0,
       submitted: json['submitted'] ?? 0,
       review: json['review'] ?? 0,
       approved: json['approved'] ?? 0,

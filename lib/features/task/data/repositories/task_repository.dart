@@ -45,6 +45,29 @@ class TaskRepository {
     throw Exception(_parseError(response.body));
   }
 
+  Future<List<TaskModel>> getTasksByStatus(String status) async {
+    final allTasks = await getAllTasks();
+    if (status == 'Semua') return allTasks;
+    return allTasks.where((task) => task.status == status).toList();
+  }
+
+  Future<TaskModel> createTask(
+    String title,
+    String description,
+    String dueDate,
+  ) async {
+    final response = await ApiService.post(ApiConstants.tasks, {
+      'title': title,
+      'description': description,
+      'dueDate': dueDate,
+    });
+    if (response.statusCode == 201) {
+      final body = jsonDecode(response.body);
+      return TaskModel.fromJson(body['data']);
+    }
+    throw Exception(_parseError(response.body));
+  }
+
   String _parseError(String reponseBody) {
     try {
       final body = jsonDecode(reponseBody);
